@@ -1,0 +1,116 @@
+<mvc:View
+    controllerName="masterdetail.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    displayBlock="true"
+>
+<Page id="page">
+        <customHeader>
+            <OverflowToolbar id="headerToolbar">
+                <content>
+                   <ToolbarSpacer id="leftSpacer" />
+                    <Title
+                        id="headerTitle"
+                        text="Order Summary Master Detail"
+                    />
+                    <ToolbarSpacer id="rightSpacer" />
+                </content>
+            </OverflowToolbar>
+        </customHeader>
+        <content>
+            <SplitContainer
+                id="SplitCont"
+                initialMaster="master"
+                initialDetail="orderDetail"
+            >
+                <!-- DETAIL PAGES -->
+                <detailPages>
+                    <!-- ORDER DETAIL PAGE -->
+                    <Page
+                        id="orderDetail" title="Order Details">
+                                            
+                        <Table
+                            id="orderTable" items="{/Order_Details}">
+                                                    
+                            <columns>
+                                <Column id="colOrderId">
+                                    <Text id="txtOrderId" text="Order ID"/>                                                                                                                
+                                </Column>
+                                <Column id="colProductId">
+                                    <Text id="txtProductId" text="ProductID"/>                                                                                                                   
+                                </Column>
+                                <Column id="colUnitPrice">
+                                    <Text id="txtUnitPrice" text="UnitPrice"/>                                                                                                                   
+                                </Column>
+                                <Column id="colQuantity">
+                                    <Text id="txtQuantity" text="Quantity"/>                                                                                                                   
+                                </Column>
+                                <Column id="colDiscount">
+                                    <Text id="txtDiscount" text="Discount"/>                                                                                                                    
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem
+                                    id="orderItem" type="Navigation" press="onPressOrderDetail">
+                                                                                                        
+                                    <cells>
+                                        <Text id="txtOrderIdValue" text="{OrderID}"/>                                                                                                                            
+                                        <Text id="txtProductIdValue" text="{ProductID}"/>                                                                                                                                
+                                        <Text id="txtUnitPriceValue" text="{UnitPrice}"/>                                                                                                                          
+                                        <Text id="txtQuantityValue" text="{Quantity}"/>                                                                                                                                
+                                        <Text id="txtDiscountValue" text="{Discount}"/>                                                                                                                              
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </Page>
+ <!-- PRODUCT DETAIL PAGE -->
+                    <Page
+                        showNavButton="true"  navButtonPress="onProductBack" id="productsDetail" title="Product Details" >                                                                       
+                   
+                        <VBox id="productVBox">
+                            <f:SimpleForm id="productForm" editable="false" labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="3"
+                                columnsXL="1"  columnsL="1" columnsM="1" >
+                                                                                                                                                                                                                                                                                           
+                                <f:content>
+                                    <Label id="lblProductName" text="Product Name"/>                                                                                                                    
+                                    <Text id="txtProductName" text="{product>/ProductName}"/>                                                                                                                    
+                                    <Label id="lblSupplierId" text="Supplier ID"/>                                                                                                                    
+                                    <Text id="txtSupplierId" text="{product>/SupplierID}"/>                                                                                                                    
+                                    <Label id="lblQuantityPerUnit" text="Quantity Per Unit"/>                                                                                                                    
+                                    <Text id="txtQuantityPerUnit" text="{product>/QuantityPerUnit}"/>                                      
+                                    <Label id="lblUnitPrice" text="Unit Price"/>                                                                                                                  
+                                    <Text id="txtProductUnitPrice" text="{product>/UnitPrice}"/>                                                                                                                    
+                                    <Label id="lblUnitsOnOrder" text="Units On Order"/>                                                                                                                    
+                                    <Text id="txtUnitsOnOrder" text="{product>/UnitsOnOrder}"/>                                                                                                                    
+                                </f:content>
+                            </f:SimpleForm>
+                        </VBox>
+                    </Page>
+                </detailPages>
+ <!-- MASTER PAGE -->
+                <masterPages>
+                    <Page
+                        id="master"
+                        title="Order Master"
+                    >
+                        <List
+                            id="OrderList"
+                            items="{/Orders}"
+                            itemPress="onListPress"
+                        >
+                            <items>
+                                <StandardListItem
+                                    id="orderListItem"
+                                    title="{OrderID}"
+                                    type="Navigation"
+                                />
+                            </items>
+                        </List>
+                    </Page>
+                </masterPages>
+            </SplitContainer>
+        </content>
+    </Page>
+</mvc:View>
